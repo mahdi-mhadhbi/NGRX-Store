@@ -1,0 +1,81 @@
+
+<div *ngIf="authService.isAuthenticated$ | async">
+  Connecté en tant que: {{ authService.getEmail() }}
+  <button (click)="logout()">Déconnexion</button>
+</div>
+<div class="container">
+  <h2>Liste des Tâches</h2>
+  
+
+  <app-ajout-tache></app-ajout-tache>
+  
+  <hr>
+  
+  <div *ngIf="taches$ | async as taches">
+    
+    <div *ngIf="taches.length === 0" class="aucune-tache">
+      Aucune tâche. Ajoutez-en une !
+    </div>
+    
+    <div *ngFor="let tache of taches" class="tache-item" [class.completed]="tache.completed">
+      
+
+      <div *ngIf="editingId !== tache.id" class="tache-view">
+        
+
+        <div class="tache-header">
+          <h3>{{ tache.title }}</h3>
+          <span class="statut" [class.completed]="tache.completed">
+            {{ tache.completed ? '✓ Terminée' : 'En cours' }}
+          </span>
+        </div>
+
+        <p>{{ tache.description }}</p>
+        
+
+        <div class="tache-info">
+          <span>Priorité: {{ tache.priorite }}/5</span>
+          <span>Échéance: {{ tache.dueDate | date:'dd/MM/yyyy' }}</span>
+        </div>
+        
+
+        <div class="tache-actions">
+          <button (click)="toggleCompletion(tache.id)" class="btn-valider">
+            {{ tache.completed ? 'Rouvrir' : 'Valider' }}
+          </button>
+          <button (click)="demarrerModification(tache)" class="btn-modifier">
+            Modifier
+          </button>
+          <button (click)="toggleCompletion(tache.id)" class="btn-supprimer">
+            Supprimer
+          </button>
+        </div>
+      </div>
+      
+
+      <div *ngIf="editingId === tache.id" class="tache-edit">
+        <h3>Modifier la tâche</h3>
+        
+        <div class="form-group">
+          <label>Titre:</label>
+          <input [(ngModel)]="editedTitle" class="form-control">
+        </div>
+        
+        <div class="form-group">
+          <label>Description:</label>
+          <textarea [(ngModel)]="editedDescription" class="form-control" rows="3"></textarea>
+        </div>
+        
+        <div class="edit-actions">
+          <button (click)="Modification(tache)" class="btn-enregistrer">
+            Enregistrer
+          </button>
+          <button  class="btn-annuler">
+            Annuler
+          </button>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>

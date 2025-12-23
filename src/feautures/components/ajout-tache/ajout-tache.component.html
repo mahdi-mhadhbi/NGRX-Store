@@ -1,0 +1,74 @@
+<form [formGroup]="taskForm" (ngSubmit)="submit()" class="task-form">
+  <h3>Ajouter une nouvelle tâche</h3>
+  
+  <div class="form-group">
+    <label for="title">Titre *</label>
+    <input 
+      id="title" 
+      type="text" 
+      formControlName="title"
+      placeholder="Titre de la tâche"
+      class="form-control"
+    >
+    <div *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched" 
+         class="error-message">
+      Le titre est requis
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="description">Description *</label>
+    <textarea 
+      id="description" 
+      formControlName="description"
+      placeholder="Description détaillée"
+      rows="3"
+      class="form-control"
+    ></textarea>
+    <div *ngIf="taskForm.get('description')?.invalid && taskForm.get('description')?.touched" 
+         class="error-message">
+      La description est requise
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="priorite">Priorité (1-5) *</label>
+    <select 
+      id="priorite" 
+      formControlName="priorite"
+      class="form-control"
+    >
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+    </select>
+    <div *ngIf="taskForm.get('priorite')?.invalid && taskForm.get('priorite')?.touched" 
+         class="error-message">
+      Veuillez sélectionner une priorité
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="dueDate">Date d'échéance *</label>
+    <input 
+      id="dueDate" 
+      type="date" 
+      formControlName="dueDate"
+      class="form-control"
+    >
+    <div *ngIf="taskForm.get('dueDate')?.invalid && taskForm.get('dueDate')?.touched" 
+         class="error-message">
+      La date est requise
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="taskForm.invalid" class="submit-btn">
+    Ajouter la tâche
+  </button>
+  
+  <div *ngIf="taskForm.invalid && taskForm.touched" class="form-alert">
+    Veuillez corriger les erreurs avant de soumettre
+  </div>
+</form>
